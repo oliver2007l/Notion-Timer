@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Pomodoro Timer</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      margin-top: 80px; 
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #time { 
+      font-size: 80px; 
+      margin-bottom: 20px; 
+    }
+    .buttons {
+      margin-top: 15px;
+    }
+    button { 
+      padding: 10px 20px; 
+      font-size: 18px; 
+      margin: 5px; 
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .start { background: #22c55e; color: #022c22; }
+    .pause { background: #f97316; color: #111827; }
+    .reset { background: #ef4444; color: #111827; }
+    .mode-btn { background: #1f2937; color: #e5e7eb; }
+  </style>
+</head>
+<body>
+
+<h1>Pomodoro Timer</h1>
+<p id="mode-label">Focus: 25 Minuten</p>
+<div id="time">25:00</div>
+
+<div class="buttons">
+  <button class="mode-btn" onclick="setMode('focus')">25 Min Fokus</button>
+  <button class="mode-btn" onclick="setMode('short')">5 Min Pause</button>
+  <button class="mode-btn" onclick="setMode('long')">15 Min Pause</button>
+</div>
+
+<div class="buttons">
+  <button class="start" onclick="startTimer()">Start</button>
+  <button class="pause" onclick="pauseTimer()">Pause</button>
+  <button class="reset" onclick="resetTimer()">Reset</button>
+</div>
+
+<script>
+let modes = {
+  focus: 25 * 60,
+  short: 5 * 60,
+  long: 15 * 60
+};
+
+let currentMode = 'focus';
+let time = modes[currentMode];
+let timer = null;
+
+function updateDisplay() {
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+  document.getElementById("time").innerHTML =
+    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  time = modes[mode];
+  document.getElementById("mode-label").innerText =
+    mode === 'focus' ? 'Focus: 25 Minuten' :
+    mode === 'short' ? 'Kurze Pause: 5 Minuten' :
+    'Lange Pause: 15 Minuten';
+  pauseTimer();
+  updateDisplay();
+}
+
+function startTimer() {
+  if (timer) return;
+  timer = setInterval(() => {
+    time--;
+    updateDisplay();
+    if (time <= 0) {
+      clearInterval(timer);
+      timer = null;
+      alert("Zeit ist um!");
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timer);
+  timer = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  time = modes[currentMode];
+  updateDisplay();
+}
+
+updateDisplay();
+</script>
+
+</body>
+</html>
